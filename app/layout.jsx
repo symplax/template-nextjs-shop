@@ -10,8 +10,9 @@ export default async function Layout({ children }) {
   return (
     <html lang="en">
       <body>
-        <header><Link href="/">{shop.name}</Link><Link href="/cart">Cart{count ? ` (${count})` : ''}</Link></header>
+        <header><Link href="/">{shop.name}</Link><Link href="/cart" className="cart">Cart{count > 0 && <b>{count}</b>}</Link></header>
         <main>{children}</main>
+        <footer><span>{shop.name}</span><span>{shop.line}</span></footer>
       </body>
     </html>
   );

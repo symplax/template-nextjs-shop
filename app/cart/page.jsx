@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { removeFromCart } from '@/app/actions';
+import Picture from '@/app/components/picture';
 import { cartLines } from '@/lib/cart';
 import { money } from '@/lib/shop';
 
@@ -11,7 +12,7 @@ export default async function Cart() {
       <h1>Cart</h1>
       <ul className="lines">
         {lines.map((l) => (
-          <li key={l.slug}><span>{l.name} × {l.count}</span><span>{money(l.price * l.count)}</span>
+          <li key={l.slug}><Picture product={l} /><span className="name">{l.name} × {l.count}</span><span>{money(l.price * l.count)}</span>
             <form action={removeFromCart}><input type="hidden" name="slug" value={l.slug} /><button className="plain" aria-label={`Remove ${l.name}`}>Remove</button></form></li>
         ))}
       </ul>

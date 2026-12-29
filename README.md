@@ -4,7 +4,7 @@ Products, a cart and a checkout page, made with Next.js and Postgres.
 
 ## Change it
 
-The name and words are in `lib/shop.js`. Products are in the `shop_products` table. Push, and it is live a few minutes later.
+The name and words are in `lib/shop.js`. Products are in the `shop_products` table: `picture` is a file in `public/` or a full address, and `colour` goes behind it. Push, and it is live a few minutes later.
 
 ## Run it on your computer
 
